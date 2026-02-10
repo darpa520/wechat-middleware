@@ -1,0 +1,49 @@
+{
+  "server": {
+    "port": 3000,
+    "wsPort": 3001,
+    "host": "0.0.0.0"
+  },
+  "storage": {
+    "type": "sqlite",
+    "path": "./data/messages.db",
+    "backupInterval": 3600
+  },
+  "wechat": {
+    "protocol": "auto",  // auto/hook/reverse/pad
+    "autoLogin": false,
+    "syncContacts": true,
+    "syncRooms": true,
+    "saveImages": true,
+    "imagePath": "./data/images",
+    "filePath": "./data/files"
+  },
+  "ai": {
+    "enabled": true,
+    "defaultProvider": "openai",
+    "providers": {
+      "openai": {
+        "apiKey": "${OPENAI_API_KEY}",
+        "baseUrl": "https://api.openai.com/v1",
+        "model": "gpt-4"
+      },
+      "claude": {
+        "apiKey": "${CLAUDE_API_KEY}",
+        "baseUrl": "https://api.anthropic.com",
+        "model": "claude-3-5-sonnet-20241022"
+      }
+    },
+    "autoReply": false,
+    "replyDelay": 1000,
+    "triggerWords": ["小志", "助手", "AI"]
+  },
+  "rpa": {
+    "enabled": true,
+    "webhookSecret": "${RPA_WEBHOOK_SECRET}",
+    "allowedIps": []
+  },
+  "security": {
+    "encryptMessages": true,
+    "apiKey": "${API_KEY}"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "name": "uipath-wechat-integration",
+  "description": "UiPath 对接微信中间件的示例工作流",
+  "activities": [
+    {
+      "name": "Send WeChat Message",
+      "type": "HttpRequest",
+      "url": "http://localhost:3000/api/message/send",
+      "method": "POST",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "to": "filehelper",
+        "content": "从 UiPath 发送的消息",
+        "type": "text"
+      }
+    },
+    {
+      "name": "Get Chat History",
+      "type": "HttpRequest", 
+      "url": "http://localhost:3000/api/chat/history",
+      "method": "GET",
+      "queryParams": {
+        "wxid": "filehelper",
+        "limit": 10
+      }
+    },
+    {
+      "name": "Process with AI",
+      "type": "HttpRequest",
+      "url": "http://localhost:3000/api/ai/chat",
+      "method": "POST",
+      "body": {
+        "messages": [
+          { "role": "user", "content": "分析这段文字..." }
+        ],
+        "provider": "openai"
+      }
+    }
+  ]
+}
